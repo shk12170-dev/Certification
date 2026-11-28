@@ -297,7 +297,7 @@ def build(only):
     exe = os.environ.get("CHROMIUM_PATH")
     if not exe:
         base = Path(os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "/opt/pw-browsers"))
-        cands = sorted(base.glob("chromium-*/chrome-linux/chrome"))
+        cands = sorted(base.glob("chromium-*/chrome-linux*/chrome"))
         exe = str(cands[-1]) if cands else None
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else pw.chromium.launch()
